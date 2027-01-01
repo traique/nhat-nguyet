@@ -35,12 +35,12 @@ jobs:
         with:
           fetch-depth: 0 # BUILD_TIME lấy từ ngày commit
 
-      - uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6
         with:
           distribution: temurin
           java-version: '17'
 
-      - uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6
+      - uses: gradle/actions/setup-gradle@e8fca55a592a1b6a1217db26eec54c8faaf5aceb # v6
 
       - name: Kiểm thử và lint (API 15, cả hai flavor)
         run: ./gradlew --no-daemon :app:testGithubDebugUnitTest :app:lintGithubDebug :app:lintStoreDebug
@@ -191,7 +191,7 @@ jobs:
           path: out
 
       - name: Tạo GitHub Release (OTA)
-        uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3
+        uses: softprops/action-gh-release@4b16ca36ffa01f3b44351ceb81325d21f48602d5 # v3
         with:
           tag_name: v${{ needs.build.outputs.name }}
           target_commitish: ${{ github.sha }}
